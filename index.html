@@ -1,0 +1,210 @@
+
+<style>
+  .guide-wrap { font-family: var(--font-sans); padding: 16px 0; }
+  .tab-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .tab-btn { flex: 1; padding: 10px; border: 1.5px solid var(--color-border-secondary); border-radius: 8px; background: var(--color-background-secondary); color: var(--color-text-secondary); font-size: 14px; font-weight: 500; cursor: pointer; transition: all .2s; }
+  .tab-btn.active { background: #1D9E75; border-color: #1D9E75; color: #fff; }
+  .step-card { background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: 12px; padding: 20px; margin-bottom: 12px; }
+  .step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+  .step-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+  .step-time { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+  .step-body { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; }
+  .tip-box { background: var(--color-background-primary); border-left: 3px solid #1D9E75; border-radius: 0 6px 6px 0; padding: 8px 12px; margin-top: 10px; font-size: 12px; color: var(--color-text-secondary); }
+  .warn-box { background: var(--color-background-primary); border-left: 3px solid #BA7517; border-radius: 0 6px 6px 0; padding: 8px 12px; margin-top: 10px; font-size: 12px; color: var(--color-text-secondary); }
+  .materials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .mat-item { background: var(--color-background-primary); border: 1px solid var(--color-border-tertiary); border-radius: 6px; padding: 8px 10px; font-size: 12px; color: var(--color-text-secondary); }
+  .mat-item strong { color: var(--color-text-primary); display: block; font-size: 12px; }
+  .section-label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: .05em; margin: 20px 0 10px; }
+  .nav-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .nav-btn { padding: 8px 18px; border-radius: 8px; border: 1.5px solid var(--color-border-secondary); background: var(--color-background-secondary); color: var(--color-text-primary); font-size: 13px; font-weight: 500; cursor: pointer; transition: all .2s; }
+  .nav-btn:hover { border-color: #1D9E75; color: #1D9E75; }
+  .nav-btn:disabled { opacity: .35; cursor: default; }
+  .progress { flex: 1; height: 4px; background: var(--color-border-tertiary); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #1D9E75; border-radius: 2px; transition: width .3s; }
+  .step-count { font-size: 12px; color: var(--color-text-tertiary); white-space: nowrap; }
+  .done-badge { display: inline-block; background: #EAF3DE; color: #3B6D11; border-radius: 6px; font-size: 11px; font-weight: 500; padding: 2px 8px; margin-left: 8px; }
+  .sub-list { margin: 8px 0 0 0; padding-left: 16px; }
+  .sub-list li { margin-bottom: 4px; font-size: 13px; color: var(--color-text-secondary); }
+</style>
+
+<div class="guide-wrap">
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="switchTab('seat')">Seat cover</button>
+    <button class="tab-btn" onclick="switchTab('roof')">Rooftop cover</button>
+  </div>
+  <div id="seat-panel"></div>
+  <div id="roof-panel" style="display:none"></div>
+</div>
+
+<script>
+const seatSteps = [
+  {
+    color: '#185FA5', bg: '#E6F1FB', label: 'Collect materials',
+    time: 'Before you start',
+    body: 'Gather everything you need before sitting down to work. Lay it all flat on a clean surface.',
+    list: ['Rexine sheet — 1.5m x 1m (for one seat)', 'Heavy elastic band — 1.5m', 'Drawstring cord — 2m', 'Metal eyelets — 8 pieces', 'Eyelet punch tool (hardware shop — ₹80)', 'Scissors or cutting blade', 'Chalk or marker pen', 'Measuring tape'],
+    tip: 'Buy black or brown rexine for prototype — hides mistakes well. Save fancy colors for final product.',
+  },
+  {
+    color: '#0F6E56', bg: '#E1F5EE', label: 'Measure the seat',
+    time: '5 minutes',
+    body: 'Place the actual rickshaw seat on the rexine sheet. Trace around it with chalk, leaving 6cm extra on ALL sides. This extra is called the seam allowance — it wraps underneath.',
+    list: ['Measure seat: length, width, height of cushion', 'Add 6cm on each side for wrapping under', 'Mark the cutting line clearly with chalk', 'Cut straight along the chalk line with scissors'],
+    tip: 'If seat is 60cm x 40cm, your rexine cut should be 72cm x 52cm. Always cut bigger — you can trim, you cannot add.',
+    warn: 'Do NOT skip the 6cm allowance. This is what folds under the seat and holds everything tight.',
+  },
+  {
+    color: '#854F0B', bg: '#FAEEDA', label: 'Cut and fold edges',
+    time: '10 minutes',
+    body: 'Fold each edge of the rexine inward by 3cm all around. This creates a clean hem channel for the elastic and drawstring to sit inside.',
+    list: ['Fold 3cm inward on all 4 sides', 'Use a clip or clothes peg to hold each fold temporarily', 'At the 4 corners — cut a small triangle notch so the corner folds flat without bunching', 'Press folds firmly — rexine holds shape well'],
+    tip: 'Corner notch trick: cut a 45-degree triangle at each corner before folding. This makes corners flat and professional-looking.',
+    warn: 'Keep folds even — uneven hems cause the cover to sit lopsided on the seat.',
+  },
+  {
+    color: '#534AB7', bg: '#EEEDFE', label: 'Punch eyelets',
+    time: '8 minutes',
+    body: 'Eyelets are the metal rings through which the drawstring will pass. Space them evenly around the hem so the string pulls the cover tight from all directions equally.',
+    list: ['Place 2 eyelets on each side — 8 total', 'Space them 15cm from each corner', 'Use eyelet punch tool to make hole through the folded hem', 'Push eyelet through hole and hammer flat from back side', 'Test by pulling — eyelet should be firmly locked'],
+    tip: 'Place eyelets on the INSIDE fold of the hem, not the outside. This hides them when the cover is fitted.',
+    warn: 'Do not place eyelets too close to the edge — minimum 1.5cm from cut edge or rexine will tear.',
+  },
+  {
+    color: '#993C1D', bg: '#FAECE7', label: 'Stitch elastic hem',
+    time: '15 minutes (darzi) or 20 min by hand',
+    body: 'Take the folded hem to a local darzi or stitch by hand. The elastic goes inside the folded hem channel all the way around. This makes the bottom edge self-tightening.',
+    list: ['Give darzi the rexine with folds clipped', 'Ask to stitch hem closed — leaving a 5cm gap on one side to insert elastic', 'Thread elastic through the hem channel using a safety pin', 'Pull elastic to gather the hem slightly — tie elastic ends together', 'Darzi stitches the gap closed'],
+    tip: 'Tell darzi: "Hem mein elastic dalni hai, poora chakkar lagao." They will understand immediately.',
+    warn: 'Elastic should be slightly shorter than the perimeter — this creates the gathering that grips the seat.',
+  },
+  {
+    color: '#3B6D11', bg: '#EAF3DE', label: 'Thread drawstring',
+    time: '5 minutes',
+    body: 'The drawstring passes through all 8 eyelets and acts as the final tightening system. One pull of the string closes the cover perfectly from all sides.',
+    list: ['Cut 2m of drawstring cord', 'Start from one eyelet and thread through all 8 in order', 'Both ends of the cord should come out at the same eyelet', 'Pull both ends together to test tightening', 'Tie a temporary knot to hold while testing fit'],
+    tip: 'Use a different color cord — it looks attractive and makes it easy to see and pull during fitting.',
+  },
+  {
+    color: '#185FA5', bg: '#E6F1FB', label: 'Test fit on seat',
+    time: '3 minutes',
+    body: 'This is the most satisfying step — slip the cover over the seat and pull the drawstring. The cover should tighten smoothly from all sides with one hand.',
+    list: ['Slip cover over seat top like a pillowcase', 'Stretch it down over all 4 sides', 'Pull both drawstring ends firmly', 'Cover should tighten from all sides simultaneously', 'Tie a secure knot below the seat'],
+    tip: 'If cover is loose — elastic needs to be tighter. If it is too difficult to pull on — add 2cm more rexine next time.',
+    warn: 'Prototype 1 will not be perfect. Note all problems and fix in Prototype 2. This is normal!',
+  },
+];
+
+const roofSteps = [
+  {
+    color: '#185FA5', bg: '#E6F1FB', label: 'Collect materials',
+    time: 'Before you start',
+    body: 'Rooftop needs slightly different materials — the main addition is the magnetic strip which makes the snap-fit possible without any hands.',
+    list: ['Rexine sheet — 1.8m x 1.2m (rooftop is wider than seat)', 'Flexible magnetic strip — 2m total length', 'Iron/steel wire strip (thin) — 2m (goes inside rexine hem)', 'Heavy duty contact adhesive (Fevibond or Araldite)', 'Scissors and cutting blade', 'Chalk and measuring tape', 'Metal clips — 6 pieces as backup'],
+    tip: 'Rooftop rexine should be thicker and UV-resistant. Ask supplier for "outdoor rexine" or "canopy rexine" — it lasts 3x longer in sun and rain.',
+  },
+  {
+    color: '#0F6E56', bg: '#E1F5EE', label: 'Measure the rooftop frame',
+    time: '8 minutes',
+    body: 'The rooftop frame of an auto rickshaw is a thin metal tube frame in a rectangular or trapezoidal shape. Measure the outer edges carefully — this is where your magnetic strip will attach.',
+    list: ['Measure length of front bar of roof frame', 'Measure length of back bar', 'Measure both side bars', 'Note total perimeter — you need magnetic strip this long', 'Add 8cm extra on all sides for rexine hem overlap'],
+    tip: 'Standard auto rooftop is approximately 110cm wide x 140cm long. But measure YOUR rickshaw — all models differ slightly.',
+    warn: 'Measure the frame tube, not the inside area. The rexine must cover the tube edge, not just the opening.',
+  },
+  {
+    color: '#854F0B', bg: '#FAEEDA', label: 'Attach magnetic strip to frame',
+    time: '15 minutes',
+    body: 'This is the key innovation step. The magnetic strip goes on the top face of the metal roof frame tubes. Clean the surface well first — any dirt stops the adhesive from bonding.',
+    list: ['Clean roof frame tubes with dry cloth', 'Peel backing from self-adhesive magnetic strip', 'Press firmly onto the top flat face of each frame tube', 'Go all the way around all 4 sides', 'Press hard for 60 seconds at each section', 'Let it set for 30 minutes before next step'],
+    tip: 'Press from center outward when applying — avoids air bubbles. A 50-rupee coin is perfect for pressing firmly.',
+    warn: 'Do not bend the magnetic strip at sharp angles — it cracks. At corners, cut the strip and butt-join the pieces at 45 degrees.',
+  },
+  {
+    color: '#534AB7', bg: '#EEEDFE', label: 'Sew iron strip into rexine hem',
+    time: '15 minutes (darzi)',
+    body: 'A thin iron or steel strip goes inside the folded hem of the rexine all around the edge. When placed near the magnetic frame, this strip is attracted by the magnets and snaps the cover tight automatically.',
+    list: ['Fold rexine hem 4cm inward all around', 'Cut thin iron strip to match each side length', 'Lay iron strip inside the folded hem', 'Give to darzi — ask to stitch hem closed trapping the iron strip inside', 'Test: hold rexine near a magnet — it should be attracted'],
+    tip: 'Iron strip can be bought from any metal scrap shop as flat iron ribbon. About 1cm wide, 1mm thick. Very cheap — ₹5 per foot.',
+    warn: 'Do not use thick iron strip — it makes the hem stiff and the cover will not drape properly over the frame.',
+  },
+  {
+    color: '#993C1D', bg: '#FAECE7', label: 'Cut and finish corners',
+    time: '10 minutes',
+    body: 'Rooftop corners need special attention — if not cut properly, the rexine will bunch up at the corners and look ugly. Use the triangle notch method.',
+    list: ['At each corner, cut a square notch — 4cm x 4cm', 'This removes excess material at the corner', 'The two remaining flaps fold neatly over each other', 'Apply a small amount of Fevibond on the corner flap', 'Press firmly for 2 minutes to bond the corner closed'],
+    tip: 'Wrap corners like you are wrapping a gift box — the technique is exactly the same. Practice on paper first if unsure.',
+  },
+  {
+    color: '#3B6D11', bg: '#EAF3DE', label: 'Add backup metal clips',
+    time: '5 minutes',
+    body: 'Even with magnets, bumpy roads can vibrate the cover loose. Adding 4-6 metal tarpaulin clips as backup ensures the cover stays on even on the worst roads.',
+    list: ['Attach 2 clips on front edge — one each side', 'Attach 2 clips on back edge — one each side', 'Clips hook under the frame tube', 'They take 3 seconds to clip on and off', 'For prototype — just test with clips only first, magnets second'],
+    tip: 'Use the same tarpaulin clips that truck drivers use in India — every hardware shop has them. Very strong and weather-proof.',
+  },
+  {
+    color: '#185FA5', bg: '#E6F1FB', label: 'Test the snap fit',
+    time: '5 minutes',
+    body: 'The moment of truth — hold the rexine above the rooftop frame and release it. The magnetic attraction should pull it down and align it automatically. Then the clips lock it in place.',
+    list: ['Hold rexine 5-10cm above the frame', 'Release it — watch it snap toward the magnets', 'Smooth out from center to edges', 'Clip the backup clips on', 'Sit inside and check — no gaps, no sag'],
+    tip: 'Film this snap moment on your phone in slow motion. This will be the best part of your demo video!',
+    warn: 'If magnets are not strong enough — use N52 grade neodymium magnetic strip instead of standard ferrite. Stronger pull, same cost.',
+  },
+];
+
+let currentTab = 'seat';
+let seatStep = 0;
+let roofStep = 0;
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', (i===0 && tab==='seat')||(i===1 && tab==='roof')));
+  document.getElementById('seat-panel').style.display = tab==='seat' ? '' : 'none';
+  document.getElementById('roof-panel').style.display = tab==='roof' ? '' : 'none';
+  renderStep();
+}
+
+function renderStep() {
+  const steps = currentTab === 'seat' ? seatSteps : roofSteps;
+  const idx = currentTab === 'seat' ? seatStep : roofStep;
+  const s = steps[idx];
+  const panel = document.getElementById(currentTab + '-panel');
+  const pct = Math.round(((idx+1)/steps.length)*100);
+  panel.innerHTML = `
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num" style="background:${s.bg};color:${s.color}">${idx+1}</div>
+        <div>
+          <div class="step-title">${s.label}</div>
+          <div class="step-time">${s.time}</div>
+        </div>
+        ${idx === steps.length-1 ? '<span class="done-badge">Final step</span>' : ''}
+      </div>
+      <div class="step-body">${s.body}</div>
+      ${s.list ? `<ul class="sub-list">${s.list.map(l=>`<li>${l}</li>`).join('')}</ul>` : ''}
+      ${s.tip ? `<div class="tip-box"><strong style="color:#0F6E56">Tip:</strong> ${s.tip}</div>` : ''}
+      ${s.warn ? `<div class="warn-box"><strong style="color:#854F0B">Watch out:</strong> ${s.warn}</div>` : ''}
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevStep()" ${idx===0?'disabled':''}>Previous</button>
+      <div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <span class="step-count">${idx+1} / ${steps.length}</span>
+      <button class="nav-btn" onclick="nextStep()" ${idx===steps.length-1?'disabled':''}>Next</button>
+    </div>
+  `;
+}
+
+function nextStep() {
+  const steps = currentTab === 'seat' ? seatSteps : roofSteps;
+  if (currentTab === 'seat' && seatStep < steps.length-1) seatStep++;
+  else if (currentTab === 'roof' && roofStep < steps.length-1) roofStep++;
+  renderStep();
+}
+
+function prevStep() {
+  if (currentTab === 'seat' && seatStep > 0) seatStep--;
+  else if (currentTab === 'roof' && roofStep > 0) roofStep--;
+  renderStep();
+}
+
+renderStep();
+</script>
